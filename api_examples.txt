@@ -1,0 +1,163 @@
+======================================================================
+MOBILE MONEY FRAUD DETECTION API - GET & POST CALL EXAMPLES
+======================================================================
+
+Base URL (Local):  http://127.0.0.1:8000
+Base URL (Render): https://your-service-name.onrender.com
+
+Start locally with:
+  uvicorn main:app --host 0.0.0.0 --port 8000
+
+All endpoints below support BOTH GET and POST methods.
+
+
+----------------------------------------------------------------------
+1. ROOT ENDPOINT (/)
+----------------------------------------------------------------------
+
+[GET] Browser / URL:
+http://127.0.0.1:8000/
+
+[GET] cURL:
+curl -X GET "http://127.0.0.1:8000/"
+
+[POST] cURL:
+curl -X POST "http://127.0.0.1:8000/"
+
+
+----------------------------------------------------------------------
+2. HEALTH CHECK ENDPOINT (/health)
+----------------------------------------------------------------------
+
+[GET] Browser / URL:
+http://127.0.0.1:8000/health
+
+[GET] cURL:
+curl -X GET "http://127.0.0.1:8000/health"
+
+[POST] cURL:
+curl -X POST "http://127.0.0.1:8000/health"
+
+
+----------------------------------------------------------------------
+3. MODEL INFO ENDPOINT (/model-info)
+----------------------------------------------------------------------
+
+[GET] Browser / URL:
+http://127.0.0.1:8000/model-info
+
+[GET] cURL:
+curl -X GET "http://127.0.0.1:8000/model-info"
+
+[POST] cURL:
+curl -X POST "http://127.0.0.1:8000/model-info"
+
+
+----------------------------------------------------------------------
+4. PREDICT FRAUD TRANSACTION (/predict) - Sample Expected: FRAUD
+----------------------------------------------------------------------
+
+[GET] Direct URL (paste into browser):
+http://127.0.0.1:8000/predict?step=409&type=TRANSFER&amount=175972.28&oldbalanceOrg=175972.28&newbalanceOrig=0.0&oldbalanceDest=0.0&newbalanceDest=0.0
+
+[GET] cURL:
+curl -G "http://127.0.0.1:8000/predict" ^
+  --data-urlencode "step=409" ^
+  --data-urlencode "type=TRANSFER" ^
+  --data-urlencode "amount=175972.28" ^
+  --data-urlencode "oldbalanceOrg=175972.28" ^
+  --data-urlencode "newbalanceOrig=0.0" ^
+  --data-urlencode "oldbalanceDest=0.0" ^
+  --data-urlencode "newbalanceDest=0.0"
+
+[POST] cURL (Linux / macOS / Git Bash):
+curl -X POST "http://127.0.0.1:8000/predict" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "step": 409,
+    "type": "TRANSFER",
+    "amount": 175972.28,
+    "oldbalanceOrg": 175972.28,
+    "newbalanceOrig": 0.0,
+    "oldbalanceDest": 0.0,
+    "newbalanceDest": 0.0
+  }'
+
+[POST] PowerShell:
+Invoke-RestMethod -Method Post -Uri "http://127.0.0.1:8000/predict" `
+  -ContentType "application/json" `
+  -Body '{"step":409,"type":"TRANSFER","amount":175972.28,"oldbalanceOrg":175972.28,"newbalanceOrig":0.0,"oldbalanceDest":0.0,"newbalanceDest":0.0}'
+
+Expected Response:
+{
+  "step": 409,
+  "type": "TRANSFER",
+  "amount": 175972.28,
+  "predicted_class": 1,
+  "is_fraud": true,
+  "verdict": "FRAUD",
+  "decision_score": 2.785928,
+  "fraud_probability": 0.941911,
+  "fraud_probability_percent": 94.19,
+  "engineered_features": {
+    "is_account_drained": 1,
+    "is_dest_zero_anomaly": 1,
+    "amount_to_balance_ratio": 0.999994
+  },
+  "note": null
+}
+
+
+----------------------------------------------------------------------
+5. PREDICT LEGITIMATE TRANSACTION (/predict) - Sample Expected: LEGITIMATE
+----------------------------------------------------------------------
+
+[GET] Direct URL (paste into browser):
+http://127.0.0.1:8000/predict?step=393&type=CASH_OUT&amount=226595.71&oldbalanceOrg=0.0&newbalanceOrig=0.0&oldbalanceDest=471074.03&newbalanceDest=697669.74
+
+[GET] cURL:
+curl -G "http://127.0.0.1:8000/predict" ^
+  --data-urlencode "step=393" ^
+  --data-urlencode "type=CASH_OUT" ^
+  --data-urlencode "amount=226595.71" ^
+  --data-urlencode "oldbalanceOrg=0.0" ^
+  --data-urlencode "newbalanceOrig=0.0" ^
+  --data-urlencode "oldbalanceDest=471074.03" ^
+  --data-urlencode "newbalanceDest=697669.74"
+
+[POST] cURL (Linux / macOS / Git Bash):
+curl -X POST "http://127.0.0.1:8000/predict" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "step": 393,
+    "type": "CASH_OUT",
+    "amount": 226595.71,
+    "oldbalanceOrg": 0.0,
+    "newbalanceOrig": 0.0,
+    "oldbalanceDest": 471074.03,
+    "newbalanceDest": 697669.74
+  }'
+
+[POST] PowerShell:
+Invoke-RestMethod -Method Post -Uri "http://127.0.0.1:8000/predict" `
+  -ContentType "application/json" `
+  -Body '{"step":393,"type":"CASH_OUT","amount":226595.71,"oldbalanceOrg":0.0,"newbalanceOrig":0.0,"oldbalanceDest":471074.03,"newbalanceDest":697669.74}'
+
+Expected Response:
+{
+  "step": 393,
+  "type": "CASH_OUT",
+  "amount": 226595.71,
+  "predicted_class": 0,
+  "is_fraud": false,
+  "verdict": "LEGITIMATE",
+  "decision_score": -1.009973,
+  "fraud_probability": 0.266985,
+  "fraud_probability_percent": 26.7,
+  "engineered_features": {
+    "is_account_drained": 0,
+    "is_dest_zero_anomaly": 0,
+    "amount_to_balance_ratio": 10.0
+  },
+  "note": null
+}

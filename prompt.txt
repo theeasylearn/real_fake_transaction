@@ -1,0 +1,50 @@
+prompt 1
+-----------------------------------------------------------------------
+i want to convert main.py file into fastapi. i will deploy this api on render.com 
+
+these things need to be done
+1. check or create requirements.txt file with all the dependencies
+2. convert or create main.py in to fastapifile (all api should be called using get and post method)  
+3. remove unnessary code from main.py including chart
+4. save model into memory for performance 
+5. also generate document to call api with exmaple 
+6. create text file which has example to call api using get and post method 
+
+--------------------------------------------------------------
+prompt 2
+develop UI to call API and display output (response) return by API. use bootstrap 5 for UI. 
+all input are required. 
+API IS 
+2A. cURL (POST):
+curl -X POST "https://real-fake-job.onrender.com/predict" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "title": "Urgent Work From Home Data Entry Clerk - Earn $3500/Week",
+    "description": "Immediate start! No experience required. Earn daily cash payouts from home processing simple forms. Send bank details for direct wire transfer setup.",
+    "requirements": "Must have internet access and basic typing skills.",
+    "benefits": "Daily cash bonuses, flexible hours.",
+    "telecommuting": 1,
+    "has_company_logo": 0,
+    "has_questions": 0,
+    "has_salary": 1
+  }'
+
+Correction Prompt 
+--------------------------------------------------------------
+I have call API many times it always return 
+
+{
+  "title": "Urgent Work From Home Data Entry Clerk - Earn $3500/Week",
+  "fraud_score": 1,
+  "fraud_probability_percent": 100,
+  "predicted_class": 1,
+  "verdict": "FAKE / SCAM",
+  "threshold": 0.9999999596609549
+}
+
+it should not happen. check where is problem 
+
+--------------------------------------------
+
+need 10 test data 5 real 5 fake to be used in webpage
+
