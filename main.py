@@ -8,12 +8,15 @@ from typing import Annotated, Any, Literal
 
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
 import joblib
 import numpy as np
 from pydantic import BaseModel, BeforeValidator, Field, ValidationError
 import uvicorn
 
-MODEL_PATH = Path(__file__).resolve().parent / "fraud_model.joblib"
+BASE_DIR = Path(__file__).resolve().parent
+MODEL_PATH = BASE_DIR / "fraud_model.joblib"
+UI_PATH = BASE_DIR / "index.html"
 MODEL_TYPES = ("CASH_OUT", "TRANSFER")
 ALL_VALID_TYPES = ("TRANSFER", "CASH_OUT", "PAYMENT", "CASH_IN", "DEBIT")
 
@@ -232,9 +235,18 @@ async def root() -> dict[str, Any]:
             "health": "/health",
             "model_info": "/model-info",
             "predict": "/predict",
+            "ui": "/ui",
             "docs": "/docs",
         },
     }
+
+
+@app.api_route("/ui", methods=["GET", "POST"], summary="Bootstrap 5 Web UI")
+async def web_ui() -> FileResponse:
+    """Serve the Bootstrap 5 frontend page for testing the fraud API."""
+    if not UI_PATH.exists():
+        raise HTTPException(status_code=404, detail="UI file index.html not found.")
+    return FileResponse(UI_PATH, media_type="text/html")
 
 
 @app.api_route("/health", methods=["GET", "POST"], summary="Health check")
